@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Indian Scholars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #202122;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: #eaecf0;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #a2a6aa;
+        }
+
+        .header-content {
+            max-width: 996px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .site-title {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #000;
+        }
+
+        nav {
+            background: #fff;
+            border-bottom: 1px solid #a2a6aa;
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 996px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-link {
+            color: #202122;
+            text-decoration: none;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            border-bottom-color: #0064cc;
+        }
+
+        .main-content {
+            max-width: 996px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .content-column {
+            flex: 2;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .scholar-list {
+            background: #fff;
+            border: 1px solid #a2a6aa;
+            border-radius: 2px;
+        }
+
+        .scholar-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eaecf0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .scholar-item:hover {
+            background: #f8f9fa;
+        }
+
+        .scholar-item:last-child {
+            border-bottom: none;
+        }
+
+        .scholar-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .scholar-era {
+            color: #54595d;
+            font-size: 0.9rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .article-header {
+            margin-bottom: 2rem;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .presenter-section {
+            background: #fff;
+            border: 1px solid #a2a6aa;
+            border-radius: 2px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .presenter-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 0.3rem;
+        }
+
+        .presenter-roll {
+            color: #54595d;
+            font-size: 1rem;
+        }
+
+        .infobox {
+            float: right;
+            width: 280px;
+            background: #f8f9fa;
+            border: 1px solid #a2a6aa;
+            margin: 0 0 1rem 1rem;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .infobox-image {
+            width: 100%;
+            height: 200px;
+            background: #ddd no-repeat center/cover;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .infobox-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .infobox-row {
+            display: flex;
+            margin-bottom: 0.5rem;
+        }
+
+        .infobox-label {
+            font-weight: 600;
+            min-width: 4rem;
+            color: #54595d;
+        }
+
+        .article-section {
+            margin-bottom: 2rem;
+            background: #fff;
+            padding: 1.5rem;
+            border: 1px solid #eaecf0;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: #000;
+            border-bottom: 1px solid #a2a6aa;
+            padding-bottom: 0.5rem;
+        }
+
+        .mw-content-ltr {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        ul {
+            padding-left: 2rem;
+            margin: 1rem 0;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #0064cc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .sidebar {
+                order: -1;
+            }
+            .infobox {
+                float: none;
+                width: 100%;
+                margin: 0 0 1rem 0;
+            }
+            .article-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="site-title">Ancient Indian Scholars</div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="sripati">Śrīpati</a>
+            <a href="#" class="nav-link" data-page="suresvara">Sureśvara</a>
+            <a href="#" class="nav-link" data-page="jyestadeva">Jyeṣṭhadeva</a>
+            <a href="#" class="nav-link" data-page="govindaswami">Govindasvāmi</a>
+            <a href="#" class="nav-link" data-page="maya">Maya</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="content-column">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <div class="article-header">
+                    <h1 class="article-title">Ancient Indian Scholars</h1>
+                    <p>Ancient India produced some of the world's greatest minds across mathematics, astronomy, philosophy, and architecture, laying foundations for modern science centuries before European counterparts. Their discoveries in infinite series, calculus concepts, heliocentric models, and non-dualistic philosophy continue influencing global intellectual traditions .</p>
+                </div>
+            </div>
+
+            <!-- Śrīpati Page - EXPANDED -->
+            <div id="sripati" class="page">
+                <div class="presenter-section">
+                    <div class="presenter-name">Ganesh Lamdade</div>
+                    <div class="presenter-roll">RegNo: 2025BEC105</div>
+                </div>
+                
+                <a href="#" class="back-link" onclick="showPage('home')">← Ancient Indian Scholars</a>
+                <h1 class="article-title">Śrīpati</h1>
+                
+                <div class="infobox">
+                    <div class="infobox-image" style="background-image: linear-gradient(45deg, #f0f8ff, #e6f3ff);"><img src="C:\Users\Adity\OneDrive\Desktop\Śrīpati.jpg" alt="" width="250" height="250"></div>
+                    <div class="infobox-title">Śrīpati</div>
+                    <div class="infobox-row"><span class="infobox-label">Born</span><span>c. 1019 CE<br>Rānchi, Maharashtra</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Died</span><span>c. 1066 CE</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Fields</span><span>Astronomy, Mathematics, Astrology</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Known for</span><span>18 astronomical treatises [web:104]</span></div>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Life and Education</h2>
+                    <p>Śrīpati (c. 1019–1066 CE), born in Rohinikhanda (modern Maharashtra), was one of 11th-century India's most prolific scholars. A Smārta Brahmin, he received traditional Vedic education alongside advanced mathematical training from Lalla's school. Living during Chalukya dynasty cultural synthesis, Śrīpati bridged Indian siddhānta astronomy with emerging Islamic traditions.</p>
+                    <p>He authored 18 major treatises across astronomy, mathematics, and astrology, making him the most influential exact sciences writer of early second millennium India. Śrīpati traveled extensively across Deccan, consulting ancient texts and observing celestial phenomena [web:104][web:115].</p>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Major Astronomical Works (1039-1059)</h2>
+                    <ul>
+                        <li><strong>Dhīkoṭīda-karaṇa</strong> (1039) - 20 verses on solar/lunar eclipses</li>
+                        <li><strong>Gaṇita-ratnākara</strong> (1049) - Comprehensive astronomical calculations</li>
+                        <li><strong>Siddhānta-śekhara</strong> (19 chapters) - Planetary tables, trigonometry [web:104]</li>
+                        <li><strong>Rājamṛgāṅka</strong> - Mathematical astronomy treatise</li>
+                        <li><strong>Dhruvamanasa</strong> (1056) - 105 verses on planetary longitudes</li>
+                        <li><strong>Jyotiṣaratnamālā</strong> (20 chapters) - Foundational astrology textbook</li>
+                    </ul>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Mathematical Innovations</h2>
+                    <p>In <em>Gaṇitatilaka</em> (125 verses), Śrīpati covered eight basic operations (paṭikramāṣṭakam), fractions, proportions, and quadratic equations. He provided rules for simultaneous indeterminate equations similar to Brahmagupta and invented elegant metrical forms for mathematical rules.</p>
+                    <p><em>Siddhānta-śekhara</em> Chapters 13-15 detail arithmetic (55 verses), algebra, and spherical geometry. He gave quadratic equation solutions and the identity: <code>(a² + b²)(c² + d²) = (ac - bd)² + (ad + bc)²</code> .</p>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Legacy and Influence</h2>
+                    <p>Śrīpati's works influenced Persian astronomy and reached Europe via Arabic translations. His <em>Jyotiṣaratnamālā</em> standardized planetary strength calculations. He wrote a Marathi commentary on Lalla's work, one of oldest surviving Marathi texts .</p>
+                </div>
+            </div>
+
+            <!-- Sureśvara Page - EXPANDED -->
+            <div id="suresvara" class="page">
+                <div class="presenter-section">
+                    <div class="presenter-name">Jaywardhan Athawale</div>
+                    <div class="presenter-roll">RegNo: 2025BEC133</div>
+                </div>
+                
+                <a href="#" class="back-link" onclick="showPage('home')">← Ancient Indian Scholars</a>
+                <h1 class="article-title">Sureśvara</h1>
+                
+                <div class="infobox">
+                    <div class="infobox-image" style="background-image: linear-gradient(45deg, #fff8dc, #f0e68c);"><img src="C:\Users\Adity\OneDrive\Desktop\Sureśvara.jpg" alt=""></div>
+                    <div class="infobox-title">Sureśvara</div>
+                    <div class="infobox-row"><span class="infobox-label">Era</span><span>8th-9th century CE [web:101]</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Region</span><span>Kashmir → Sringeri</span></div>
+                    <div class="infobox-row"><span class="infobox-label">School</span><span>Advaita Vedanta</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Original name</span><span>Mandana Miśra</span></div>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Philosophical Conversion</h2>
+                    <p>Sureśvara (8th-9th CE), originally Mandana Miśra, was Kashmir's leading Mīmāṃsā scholar. In famous Prayag debate, Ādi Śaṅkara defeated him, leading to his Advaita conversion. Renamed Sureśvara ("Lord of Gods"), Śaṅkara appointed him Sringeri Sharada Peetham head.</p>
+                    <p>He established Naduvil Matham (Thrissur, Kerala). His Maha Samadhi near Sringeri Sharada temple marks transition from ritualistic Mīmāṃsā to knowledge-based Advaita .</p>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Major Philosophical Works</h2>
+                    <ul>
+                        <li><strong>Naīṣkarmya Siddhi</strong> - 4 chapters proving jñāna-mārga liberation</li>
+                        <li><strong>Manasollāsa</strong> - Refutes dualistic philosophies, ritualism</li>
+                        <li><strong>Bṛhadāraṇyakopaniṣad Bhāṣya Vārttika</strong> - 1,200 verse Śaṅkara commentary</li>
+                        <li><strong>Upadeśasāhasrī Vārttika</strong> - Śaṅkara teaching manual commentary</li>
+                    </ul>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Philosophical Contributions</h2>
+                    <p>Sureśvara emphasized vivartavāda (apparent transformation) over Śaṅkara's vivartavāda refinement. His works systematically prove ātman-brahman identity through śruti analysis, establishing Advaita as preeminent Vedānta school .</p>
+                </div>
+            </div>
+
+            <!-- Jyeṣṭhadeva Page - EXPANDED -->
+            <div id="jyestadeva" class="page">
+                <div class="presenter-section">
+                    <div class="presenter-name">Aditya Nikam</div>
+                    <div class="presenter-roll">RegNo: 2025BEC111</div>
+                </div>
+                
+                <a href="#" class="back-link" onclick="showPage('home')">← Ancient Indian Scholars</a>
+                <h1 class="article-title">Jyeṣṭhadeva</h1>
+                
+                <div class="infobox">
+                    <div class="infobox-image" style="background-image: linear-gradient(45deg, #e6f3ff, #b0d4ff);"><img src="C:\Users\Adity\OneDrive\Desktop\Jyeṣṭhadeva.jpg" alt=""></div>
+                    <div class="infobox-title">Jyeṣṭhadeva</div>
+                    <div class="infobox-row"><span class="infobox-label">Born</span><span>c. 1500 CE<br>Kerala</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Died</span><span>c. 1575 CE</span></div>
+                    <div class="infobox-row"><span class="infobox-label">School</span><span>Kerala School [web:102]</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Main work</span><span>Yuktibhāṣā (1570)</span></div>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Kerala School Lineage</h2>
+                    <p>Jyeṣṭhadeva (c. 1500–1575) followed mathematical lineage: Mādhava → Parameśvara → Dāmodara → Jyeṣṭhadeva → Acyuta Piṣārati → Nārāyaṇa Bhaṭṭatiri. His <em>Yuktibhāṣā</em> (1570, Malayalam) provides proofs for Nīlakaṇṭha's <em>Tantrasangraha</em>, marking world's first calculus textbook [web:102].</p>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Mathematical Breakthroughs</h2>
+                    <ul>
+                        <li><strong>Infinite series:</strong> π = 4(1 - 1/3 + 1/5 - 1/7 + ...)</li>
+                        <li><strong>Integration:</strong> Reverse differentiation (chord method)</li>
+                        <li><strong>Power series:</strong> Taylor expansions for sine, cosine</li>
+                        <li><strong>Proof methodology:</strong> First systematic Indian proofs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Govindasvāmi Page - EXPANDED -->
+            <div id="govindaswami" class="page">
+                <div class="presenter-section">
+                    <div class="presenter-name">Nill Jaiswal</div>
+                    <div class="presenter-roll">RegNo: 2025BEC109</div>
+                </div>
+                
+                <a href="#" class="back-link" onclick="showPage('home')">← Ancient Indian Scholars</a>
+                <h1 class="article-title">Govindasvāmi</h1>
+                
+                <div class="infobox">
+                    <div class="infobox-image" style="background-image: linear-gradient(45deg, #f0fff0, #c8e6c9);"><img src="C:\Users\Adity\OneDrive\Desktop\Govindasvāmi.jpg" alt="" width="250" height="250"></div>
+                    <div class="infobox-title">Govindasvāmi</div>
+                    <div class="infobox-row"><span class="infobox-label">Era</span><span>9th century CE</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Region</span><span>Kerala</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Known for</span><span>Kerala School foundation</span></div>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Kerala School Foundation</h2>
+                    <p>Govindasvāmi (9th CE) established Kerala School mathematical tradition through R-sine (jya) functions, trigonometric tables, and interpolation formulas. His Sanskrit verse treatises provided foundation for Mādhava's infinite series discoveries two centuries later.</p>
+                    <p>His quadratic/higher-order interpolation methods were crucial precursors to Kerala calculus. Accurate sine calculations influenced entire 14th-16th century Kerala mathematical renaissance.</p>
+                    <p>
+                        Govindasvāmi was a prominent Indian mathematician and astronomer who flourished around the 9th century CE. He belonged to the intellectual lineage of the South Indian astronomical school and is primarily known for his meticulous and highly influential work on earlier foundational texts. His most significant contribution is his detailed commentary (Bhāṣya) on the Mahabhaskariya by the earlier mathematician Bhāskara I. This commentary is invaluable because it not only preserves the original work but also expands upon its principles, notably including an important addition known as the Govindasvāmi-Paddhati, a method for refined astronomical calculation. Govindasvāmi is specifically recognized for pioneering the clear and widespread use of the Sexagesimal System (a base-$60$ numbering system) in India for high-precision calculations, particularly for determining longitudes of planets and time intervals, which significantly improved the accuracy of Indian astronomical models. Furthermore, his work is noted for preserving and developing mathematical ideas related to trigonometry, containing early expressions for sine and cosine approximations. In essence, Govindasvāmi's scholarship served as a crucial bridge, consolidating the knowledge of masters like Aryabhata and Bhāskara I, and introducing more refined calculation methods that heavily influenced later intellectual movements, including the highly advanced Kerala School of Astronomy and Mathematics.
+                    </p>
+                </div>
+                
+            </div>
+            
+
+            <!-- Maya Page - EXPANDED -->
+            <div id="maya" class="page">
+                <div class="presenter-section">
+                    <div class="presenter-name">Shrishant Pardhi</div>
+                    <div class="presenter-roll">RegNo: 2025BEC107</div>
+                </div>
+                
+                <a href="#" class="back-link" onclick="showPage('home')">← Ancient Indian Scholars</a>
+                <h1 class="article-title">Maya (Vāstu Architect)</h1>
+                
+                <div class="infobox">
+                    <div class="infobox-image" style="background-image: linear-gradient(45deg, #fff0f5, #f8bbd9);"><img src="C:\Users\Adity\OneDrive\Desktop\mayamata.jpg" alt="" height="250" width="250"></div>
+                    <div class="infobox-title">Maya</div>
+                    <div class="infobox-row"><span class="infobox-label">Era</span><span>c. 300 BCE</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Occupation</span><span>Asura architect</span></div>
+                    <div class="infobox-row"><span class="infobox-label">Works</span><span>Mayamata (32 Vāstu texts)</span></div>
+                </div>
+
+                <div class="article-section mw-content-ltr">
+                    <h2 class="section-title">Vāstu Śāstra Systematization</h2>
+                    <p>Maya (~300 BCE), mythical asura architect, authored <em>Mayamata</em> - foundational Vāstu Śāstra text among 32 treatises. Revered as demons' divine architect, his principles govern Hindu temple/palace design across South Asia for 2,000+ years.</p>
+                    <p>Mayamata codifies temple typology (64 types), golden ratio proportions, site selection geomancy, and Vāstu Puruṣa Maṇḍala (64-square cosmic grid) governing spatial organization and directional symbolism.</p> <p>
+                        Lesser-Known Pioneers of Ancient India: A Summary
+
+The ancient Indian scholar Maya (c. $7$th Century CE or earlier) is widely credited as the author of the Mayamata, an arguably the most influential work defining the traditional rules of Dravidian architecture, the style predominantly used in South India. This foundational text is far more than a simple building guide; it embodies the philosophical and cosmological principles that govern the built environment, integrating mathematics, metaphysics, and engineering to ensure structures are not only physically sound but also spiritually harmonious. The Mayamata provides detailed methodologies across three main domains: Temple Building (Prāsāda Nirṇaya), which lays down exhaustive rules regarding proportional systems (Tālamāna), the classification of temples, and detailed instructions on orientation and sacred site selection; Town Planning (Nagara Vinyāsa), extending its principles to the systematic layout of villages and towns, covering residential zones, streets, and public areas; and finally, Sculpture Measurement and Iconography, specifying the exact measurements and proportions for sacred images and mythological figures to guarantee aesthetic and ritual compliance within the architecture.
+
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="scholar-list">
+                <div class="scholar-item" onclick="showPage('sripati')">
+                    <div class="scholar-name">Śrīpati</div>
+                    <div class="scholar-era">c. 1019–1066 </div>
+                </div>
+                <div class="scholar-item" onclick="showPage('suresvara')">
+                    <div class="scholar-name">Sureśvara</div>
+                    <div class="scholar-era">8th-9th century</div>
+                </div>
+                <div class="scholar-item" onclick="showPage('jyestadeva')">
+                    <div class="scholar-name">Jyeṣṭhadeva</div>
+                    <div class="scholar-era">c. 1500–1575 </div>
+                </div>
+                <div class="scholar-item" onclick="showPage('govindaswami')">
+                    <div class="scholar-name">Govindasvāmi</div>
+                    <div class="scholar-era">9th century</div>
+                </div>
+                <div class="scholar-item" onclick="showPage('maya')">
+                    <div class="scholar-name">Maya</div>
+                    <div class="scholar-era">c. 300 BCE</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+    </script>
+</body>
+</html>
